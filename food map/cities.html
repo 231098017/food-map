@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>所有城市 - 食趣</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-utensils"></i>
+                <span>食趣</span>
+            </a>
+            
+            <div class="nav-links">
+                <a href="index.html"><i class="fas fa-home"></i> 首页</a>
+                <a href="cities.html" class="active"><i class="fas fa-city"></i> 所有城市</a>
+                <a href="about.html"><i class="fas fa-info-circle"></i> 关于我们</a>
+                <a href="contact.html"><i class="fas fa-envelope"></i> 联系我们</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="section">
+        <div class="container">
+            <h1 class="section-title">所有美食城市</h1>
+            <p class="section-subtitle">点击城市探索当地美食</p>
+            
+            <div class="city-grid" id="allCitiesGrid">
+                <!-- 城市卡片将通过JavaScript动态生成 -->
+            </div>
+            
+            <div id="cityFoodsSection" style="display: none;">
+                <h2 id="cityNameTitle" class="section-title"></h2>
+                <div class="food-grid" id="cityFoodsGrid"></div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2023 食趣美食推荐网站 | 人机交互课程大作业</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // 城市页面特定逻辑
+        document.addEventListener('DOMContentLoaded', function() {
+            renderAllCities();
+            
+            // 检查是否有选中的城市
+            const selectedCityId = sessionStorage.getItem('selectedCity');
+            if (selectedCityId) {
+                showCityFoods(parseInt(selectedCityId));
+                sessionStorage.removeItem('selectedCity');
+            }
+        });
+        
+        function renderAllCities() {
+            const grid = document.getElementById('allCitiesGrid');
+            grid.innerHTML = data.cities.map(city => `
+                <div class="city-card" onclick="showCityFoods(${city.id})">
+                    <img src="${city.image}" alt="${city.name}" class="city-img">
+                    <div class="city-info">
+                        <h3 class="city-name">${city.name}</h3>
+                        <p class="city-desc">${city.description}</p>
+                        <div class="city-tags">
+                            ${city.popularFoods.map(food => `<span class="city-tag">${food}</span>`).join('')}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function showCityFoods(cityId) {
+            const city = data.cities.find(c => c.id === cityId);
+            const cityFoods = data.foods.filter(food => food.cityId === cityId);
+            
+            document.getElementById('cityNameTitle').textContent = city.name + '美食';
+            document.getElementById('cityFoodsSection').style.display = 'block';
+            
+            const foodGrid = document.getElementById('cityFoodsGrid');
+            if (cityFoods.length === 0) {
+                foodGrid.innerHTML = '<p>暂无该城市的美食数据。</p>';
+            } else {
+                foodGrid.innerHTML = cityFoods.map(food => `
+                    <div class="food-card">
+                        <img src="${food.image}" alt="${food.name}" class="food-img">
+                        <div class="food-info">
+                            <div class="food-header">
+                                <h3 class="food-name">${food.name}</h3>
+                                <span class="food-price">${food.price}</span>
+                            </div>
+                            <p class="food-desc">${food.description.substring(0, 80)}...</p>
+                            <div class="food-footer">
+                                <div class="rating">
+                                    ${'★'.repeat(Math.floor(food.rating))}${'☆'.repeat(5-Math.floor(food.rating))}
+                                    <span>${food.rating}</span>
+                                </div>
+                                <button class="view-btn" onclick="showFoodDetails(${food.id}, event)">查看详情</button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            
+            // 滚动到美食区域
+            document.getElementById('cityFoodsSection').scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>

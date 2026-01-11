@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>食趣 - 发现地道美食</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-utensils"></i>
+                <span>食趣</span>
+            </a>
+            
+            <div class="nav-links">
+                <a href="index.html" class="active"><i class="fas fa-home"></i> 首页</a>
+                <a href="cities.html"><i class="fas fa-city"></i> 所有城市</a>
+                <a href="about.html"><i class="fas fa-info-circle"></i> 关于我们</a>
+                <a href="contact.html"><i class="fas fa-envelope"></i> 联系我们</a>
+            </div>
+            
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="搜索美食...">
+                <button id="searchBtn"><i class="fas fa-search"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 首页横幅 -->
+    <header class="hero">
+        <div class="hero-content">
+            <h1>发现地道美食，品味城市文化</h1>
+            <p>探索全国各地的特色美食，从北到南，从东到西</p>
+            <a href="#cities" class="btn">开始探索</a>
+        </div>
+    </header>
+
+    <!-- 热门城市 -->
+    <section class="section" id="cities">
+        <div class="container">
+            <h2 class="section-title">热门美食城市</h2>
+            <p class="section-subtitle">点击城市探索当地特色美食</p>
+            
+            <div class="city-grid" id="cityGrid">
+                <!-- 城市卡片将通过JavaScript动态生成 -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 推荐美食 -->
+    <section class="section bg-light">
+        <div class="container">
+            <h2 class="section-title">本周推荐</h2>
+            <p class="section-subtitle">不可错过的特色美食</p>
+            
+            <div class="food-grid" id="recommendedFoods">
+                <!-- 推荐美食将通过JavaScript动态生成 -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 美食分类 -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">美食分类</h2>
+            
+            <div class="category-grid">
+                <div class="category-card" data-category="火锅">
+                    <div class="category-icon">
+                        <i class="fas fa-hotjar"></i>
+                    </div>
+                    <h3>火锅</h3>
+                    <p>麻辣鲜香，冬日必备</p>
+                </div>
+                
+                <div class="category-card" data-category="小吃">
+                    <div class="category-icon">
+                        <i class="fas fa-cookie-bite"></i>
+                    </div>
+                    <h3>小吃</h3>
+                    <p>街头巷尾，地道风味</p>
+                </div>
+                
+                <div class="category-card" data-category="主食">
+                    <div class="category-icon">
+                        <i class="fas fa-bread-slice"></i>
+                    </div>
+                    <h3>主食</h3>
+                    <p>一日三餐，必不可少</p>
+                </div>
+                
+                <div class="category-card" data-category="甜品">
+                    <div class="category-icon">
+                        <i class="fas fa-ice-cream"></i>
+                    </div>
+                    <h3>甜品</h3>
+                    <p>甜蜜滋味，幸福享受</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 底部 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-utensils"></i> 食趣</h3>
+                    <p>致力于推荐全国各地的地道美食，让您足不出户也能品味各地风味。</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>快速链接</h3>
+                    <a href="index.html">首页</a>
+                    <a href="cities.html">所有城市</a>
+                    <a href="about.html">关于我们</a>
+                    <a href="contact.html">联系我们</a>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>联系我们</h3>
+                    <p><i class="fas fa-envelope"></i> food@example.com</p>
+                    <p><i class="fas fa-phone"></i> 123-456-7890</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-weixin"></i></a>
+                        <a href="#"><i class="fab fa-weibo"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 食趣美食推荐网站 | 人机交互课程大作业</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 美食详情弹窗 -->
+    <div id="foodModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- 加载JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>关于我们 - 食趣</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-utensils"></i>
+                <span>食趣</span>
+            </a>
+            
+            <div class="nav-links">
+                <a href="index.html"><i class="fas fa-home"></i> 首页</a>
+                <a href="cities.html"><i class="fas fa-city"></i> 所有城市</a>
+                <a href="about.html" class="active"><i class="fas fa-info-circle"></i> 关于我们</a>
+                <a href="contact.html"><i class="fas fa-envelope"></i> 联系我们</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="section">
+        <div class="container">
+            <h1 class="section-title">关于我们</h1>
+            
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>我们的使命</h2>
+                    <p>食趣致力于推荐全国各地的地道美食，让用户能够发现和了解不同城市的特色美食文化。我们相信，美食是了解一个地方文化的最好方式。</p>
+                    
+                    <h2>我们的愿景</h2>
+                    <p>成为最受欢迎的美食发现平台，连接美食爱好者和地道美食，推广中国丰富的饮食文化。</p>
+                    
+                    <h2>我们的特色</h2>
+                    <ul>
+                        <li>精选全国各地特色美食</li>
+                        <li>详细的美食介绍和推荐</li>
+                        <li>用户友好的交互设计</li>
+                        <li>完全免费使用</li>
+                    </ul>
+                    
+                    <h2>团队介绍</h2>
+                    <p>我们是一支热爱美食的团队，由美食爱好者和技术开发者组成。我们的目标是创建一个简单易用但又内容丰富的美食推荐网站。</p>
+                </div>
+                
+                <div class="about-image">
+                    <img src="images/about.jpg" alt="关于我们">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2023 食趣美食推荐网站 | 人机交互课程大作业</p>
+            </div>
+        </div>
+    </footer>
+
+    <style>
+        .about-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 50px;
+            align-items: start;
+        }
+        
+        .about-text h2 {
+            color: #2c3e50;
+            margin: 30px 0 15px;
+            font-size: 1.5rem;
+        }
+        
+        .about-text h2:first-child {
+            margin-top: 0;
+        }
+        
+        .about-text ul {
+            padding-left: 20px;
+            margin: 15px 0;
+        }
+        
+        .about-text li {
+            margin-bottom: 10px;
+        }
+        
+        .about-image img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        @media (max-width: 768px) {
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</body>
+</html>
